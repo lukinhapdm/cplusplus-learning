@@ -26,6 +26,13 @@ Code, examples and solved exercises in C++ studied throughout my undergraduate d
 | 53–55 | Types of parallelism and performance (speedup, efficiency, Amdahl/Gustafson), shared-memory parallelism with threads and OpenMP | ![PDS](https://img.shields.io/badge/PARALLEL%20AND%20DISTRIBUTED%20SYSTEMS-0e8a7e?style=flat-square) |
 | 56 | Distributed-memory parallelism with MPI | ![PDS](https://img.shields.io/badge/PARALLEL%20AND%20DISTRIBUTED%20SYSTEMS-0e8a7e?style=flat-square) |
 | 57–59 | Distributed coordination (logical clocks, mutual exclusion, leader election), distributed file systems, sockets and remote method invocation (RMI) | ![PDS](https://img.shields.io/badge/PARALLEL%20AND%20DISTRIBUTED%20SYSTEMS-0e8a7e?style=flat-square) |
+| 60 | Introduction to OpenGL (GLUT/freeglut): primitives, coordinate systems, callbacks and animation | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 61–62 | Geometric and projective transformations (homogeneous coordinates, camera, perspective), curves: de Casteljau, Bézier, Hermite and splines | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 63–65 | Color models (RGB, CMYK, HSV, YCbCr, Lab), illumination (Phong, Blinn-Phong, light sources), shading (flat, Gouraud, Phong) and global illumination (ray tracing, soft shadows, radiosity) | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 66–67 | Textures (UV mapping, filtering, mipmapping, procedural textures, wrap modes), visibility, clipping and rasterization (Bresenham, Cohen-Sutherland, Sutherland-Hodgman, scanline, z-buffer, back-face culling) | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 68–69 | Image processing fundamentals (sampling, quantization, neighborhoods, interpolation), arithmetic and radiometric operations (intensity transforms, histogram equalization, thresholding) | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 70–72 | Correlation, convolution and filters (smoothing, edges, template matching, sharpening), non-linear filters (median, order statistics, morphology), frequency-domain filtering (DFT/FFT, low/high-pass, notch, convolution theorem) | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
+| 73–74 | Segmentation and labeling (Otsu, connected components, region growing, k-means), descriptors and classification (shape and texture descriptors, minimum distance, k-NN) | ![CGDIP](https://img.shields.io/badge/COMPUTER%20GRAPHICS%20AND%20DIGITAL%20IMAGE%20PROCESSING-c2185b?style=flat-square) |
  
 Each folder contains `exemploXX` files (lesson examples) and `exercicioXX` files (commented solutions).
  
@@ -55,3 +62,11 @@ From the terminal: `g++ -std=c++17 file.cpp -o program && ./program`
   - **macOS:** `brew install open-mpi` (same commands)
   - **Windows:** install [MS-MPI](https://learn.microsoft.com/message-passing-interface/microsoft-mpi) (runtime and SDK) and, in MSYS2, `pacman -S mingw-w64-ucrt-x86_64-msmpi` → `g++ -std=c++17 file.cpp -o program -lmsmpi && mpiexec -n 4 program.exe`
  
+
+### Computer graphics and image processing (folders 60–74)
+
+- **OpenGL (60):** install freeglut and link it (the Play button and the *Compilar e executar* task do not link OpenGL, so compile these from the terminal):
+  - **Linux:** `sudo apt install freeglut3-dev` (or `libglut-dev` on newer distros) → `g++ -std=c++17 file.cpp -o program -lGL -lGLU -lglut`
+  - **macOS:** uses the system GLUT → `g++ -std=c++17 file.cpp -o program -framework OpenGL -framework GLUT`
+  - **Windows (MSYS2):** `pacman -S mingw-w64-ucrt-x86_64-freeglut` → `g++ -std=c++17 file.cpp -o program.exe -lfreeglut -lopengl32 -lglu32`
+- **Folders 61–74** need nothing extra: the renderers and image processing are implemented by hand. Programs write `.ppm` (color) and `.pgm` (grayscale) images to the folder where they run; open them with GIMP, IrfanView, macOS Preview or a VS Code image viewer extension. The heavier ones run faster with `-O2`.

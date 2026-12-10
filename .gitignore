@@ -7,3 +7,6 @@
 *.txt
 !03_operadores/*.txt
 *.huf
+# imagens geradas pelos programas de computacao grafica e PDI (pastas 61-74)
+*.ppm
+*.pgm
